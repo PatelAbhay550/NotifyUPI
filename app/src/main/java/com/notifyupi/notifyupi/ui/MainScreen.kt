@@ -288,6 +288,7 @@ private fun AudioSetupStep(
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun DashboardScreen(
     notifications: List<NotificationPayload>,
