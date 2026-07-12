@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
@@ -25,6 +26,7 @@ import androidx.compose.material.icons.filled.VolumeUp
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -221,6 +223,8 @@ private fun AudioSetupStep(
     onContinueFromSetup: () -> Unit
 ) {
     val languages = listOf("en-US" to "English", "hi-IN" to "Hindi")
+    val ttsLanguage = remember { mutableStateOf("en-US") }
+    
     Scaffold(
         topBar = { TopAppBar(title = { Text("Audio Setup") }) }
     ) { paddingValues ->
@@ -238,13 +242,19 @@ private fun AudioSetupStep(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clickable { onLanguageChange(tag) }
+                        .clickable { 
+                            onLanguageChange(tag)
+                            ttsLanguage.value = tag
+                        }
                         .padding(vertical = 12.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     RadioButton(
-                        selected = tag == ttsLanguage,
-                        onClick = { onLanguageChange(tag) },
+                        selected = tag == ttsLanguage.value,
+                        onClick = { 
+                            onLanguageChange(tag)
+                            ttsLanguage.value = tag
+                        },
                         colors = androidx.compose.material3.RadioButtonDefaults.colors(
                             selectedColor = MaterialTheme.colorScheme.primary
                         )
@@ -326,7 +336,7 @@ private fun DashboardScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(bottom = 16.dp),
-                backgroundColor = cardColor.value
+                colors = CardDefaults.cardColors(containerColor = cardColor.value)
             ) {
                 Column(modifier = Modifier.padding(20.dp)) {
                     Text("Master Toggle", color = Color.White, fontWeight = FontWeight.Bold)
@@ -351,7 +361,7 @@ private fun DashboardScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(bottom = 16.dp),
-                backgroundColor = Color(0xFF111827)
+                colors = CardDefaults.cardColors(containerColor = Color(0xFF111827))
             ) {
                 Column(modifier = Modifier.padding(20.dp)) {
                     Text("Latest Alert", color = Color.White, fontWeight = FontWeight.Bold)
@@ -444,5 +454,3 @@ private fun FilterDialog(
         }
     )
 }
-
-// Removed helper function; language selection is handled by direct comparison in the UI.
