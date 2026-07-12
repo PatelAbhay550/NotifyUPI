@@ -47,5 +47,4 @@ Contributions are welcome. If you would like to improve NotifyUPI, follow these 
 
 Please ensure your code follows the existing style, primarily utilizing Kotlin and Compose best practices.
 
-## License
-[Insert License Information Here]
+
