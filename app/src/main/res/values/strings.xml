@@ -2,4 +2,11 @@
 <resources>
     <string name="app_name">NotifyUPI</string>
     <string name="notification_channel_name">NotifyUPI Service</string>
+    <string name="service_running_title">NotifyUPI running</string>
+    <string name="service_running_description">Listening to payment alerts and reading them aloud.</string>
+    <string name="tts_test_message">NotifyUPI is ready. This is a test sound.</string>
+    <string name="tts_initialization_failed">TextToSpeech initialization failed</string>
+    <string name="tts_speak_failed">Failed to speak notification</string>
+    <string name="default_notification_title">New alert</string>
+    <string name="default_notification_text">You have a notification.</string>
 </resources>
