@@ -17,6 +17,7 @@ import androidx.core.app.NotificationCompat
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import com.notifyupi.notifyupi.MainActivity
 import com.notifyupi.notifyupi.NotificationConstants
+import com.notifyupi.notifyupi.R
 import com.notifyupi.notifyupi.data.AppPreferences
 import java.util.Locale
 
