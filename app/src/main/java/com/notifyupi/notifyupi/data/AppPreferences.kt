@@ -10,9 +10,22 @@ object AppPreferences {
     private const val KEY_ALLOWED_APPS = "allowed_apps"
 
     private val defaultApps = setOf(
-        "com.whatsapp",
         "com.phonepe.app",
-        "com.google.android.apps.nbu.paisa.user"
+        "com.google.android.apps.nbu.paisa.user",
+        "com.paytm"
+    )
+
+    // All available payment apps
+    val availablePaymentApps = listOf(
+        "com.phonepe.app" to "PhonePe",
+        "com.google.android.apps.nbu.paisa.user" to "Google Pay",
+        "com.paytm" to "Paytm",
+        "com.amazon.mShop.android" to "Amazon Pay",
+        "com.upi" to "BHIM",
+        "com.mobiwik.customer" to "Mobikwik",
+        "com.icici.imobi" to "iMobile",
+        "com.sbi.upi" to "SBI UPI",
+        "com.airtel.payments.android" to "Airtel Payments"
     )
 
     private fun prefs(context: Context) = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)

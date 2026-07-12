@@ -21,8 +21,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.VolumeUp
 import androidx.compose.material3.AlertDialog
@@ -31,6 +33,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.RadioButton
@@ -55,6 +58,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
+import com.notifyupi.notifyupi.data.AppPreferences
 import com.notifyupi.notifyupi.service.NotificationPayload
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -419,39 +425,119 @@ private fun FilterDialog(
     onTogglePackageFilter: (String) -> Unit,
     onDismiss: () -> Unit
 ) {
-    val sampleApps = listOf(
-        "com.whatsapp" to "WhatsApp",
-        "com.phonepe.app" to "PhonePe",
-        "com.google.android.apps.nbu.paisa.user" to "GPay"
-    )
-
-    AlertDialog(
+    Dialog(
         onDismissRequest = onDismiss,
-        confirmButton = {
-            TextButton(onClick = onDismiss) {
-                Text("Done")
-            }
-        },
-        title = { Text("App Filters") },
-        text = {
-            Column {
-                sampleApps.forEach { (packageName, label) ->
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clickable { onTogglePackageFilter(packageName) }
-                            .padding(vertical = 10.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Switch(
-                            checked = allowedPackages.contains(packageName),
-                            onCheckedChange = { onTogglePackageFilter(packageName) }
+        properties = DialogProperties(
+            usePlatformDefaultWidth = false,
+            dismissOnBackPress = true,
+            dismissOnClickOutside = true
+        )
+    ) {
+        Card(
+            modifier = Modifier
+                .fillMaxWidth(0.95f)
+                .background(
+                    color = MaterialTheme.colorScheme.background,
+                    shape = RoundedCornerShape(12.dp)
+                ),
+            colors = CardDefaults.cardColors(
+                containerColor = MaterialTheme.colorScheme.background
+            )
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(20.dp)
+            ) {
+                // Header
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        "App Filters",
+                        style = MaterialTheme.typography.headlineSmall,
+                        color = Color.White,
+                        fontWeight = FontWeight.Bold
+                    )
+                    IconButton(onClick = onDismiss) {
+                        Icon(
+                            imageVector = Icons.Default.Close,
+                            contentDescription = "Close",
+                            tint = Color.White
                         )
-                        Spacer(modifier = Modifier.width(12.dp))
-                        Text(label, color = Color.White)
                     }
+                }
+
+                Spacer(modifier = Modifier.height(16.dp))
+
+                // App list
+                LazyColumn {
+                    items(AppPreferences.availablePaymentApps.size) { index ->
+                        val (packageName, label) = AppPreferences.availablePaymentApps[index]
+                        AppFilterItem(
+                            packageName = packageName,
+                            label = label,
+                            isChecked = allowedPackages.contains(packageName),
+                            onToggle = { onTogglePackageFilter(packageName) }
+                        )
+                        if (index < AppPreferences.availablePaymentApps.size - 1) {
+                            Spacer(modifier = Modifier.height(4.dp))
+                        }
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(20.dp))
+
+                // Done button
+                Button(
+                    onClick = onDismiss,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text("Done", fontSize = 16.sp)
                 }
             }
         }
-    )
+    }
+}
+
+@Composable
+private fun AppFilterItem(
+    packageName: String,
+    label: String,
+    isChecked: Boolean,
+    onToggle: () -> Unit
+) {
+    Card(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable { onToggle() }
+            .padding(vertical = 4.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = if (isChecked) 
+                Color(0xFF1E4D38).copy(alpha = 0.5f)
+            else 
+                Color(0xFF1F2937)
+        )
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            Text(
+                label,
+                color = Color.White,
+                fontWeight = FontWeight.Medium,
+                modifier = Modifier.weight(1f)
+            )
+            Switch(
+                checked = isChecked,
+                onCheckedChange = { onToggle() }
+            )
+        }
+    }
 }
